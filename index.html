@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CPU Scheduler War Room</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>CPU Scheduler War Room</h1>
+      <p>Compare FCFS, SJF, Priority, and Round-Robin policies with a live Gantt chart and SLA metrics.</p>
+    </header>
+
+    <section class="controls">
+      <label>
+        Algorithm
+        <select id="algo">
+          <option value="FCFS">FCFS</option>
+          <option value="SJF">SJF (Non-preemptive)</option>
+          <option value="PRIO">Priority (Non-preemptive)</option>
+          <option value="RR">Round Robin</option>
+        </select>
+      </label>
+      <label>Quantum <input id="quantum" type="number" min="1" value="2" /></label>
+      <button id="randomize">Random Workload</button>
+      <button id="run">Run Scheduler</button>
+      <span id="status">Ready</span>
+    </section>
+
+    <section class="layout">
+      <article class="panel">
+        <h2>Process Input (id,arrival,burst,priority)</h2>
+        <textarea id="processes"></textarea>
+      </article>
+      <article class="panel">
+        <h2>Timeline</h2>
+        <canvas id="gantt" width="720" height="300"></canvas>
+        <div id="ticks" class="ticks"></div>
+        <div id="metrics" class="metrics"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

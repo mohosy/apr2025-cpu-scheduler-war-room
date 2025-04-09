@@ -1,0 +1,138 @@
+:root {
+  --bg: #070d17;
+  --panel: #101b30;
+  --line: #304870;
+  --text: #edf3ff;
+  --accent: #70f6d2;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 1rem;
+  display: grid;
+  place-items: center;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 21% 20%, #204069 0%, transparent 38%),
+    radial-gradient(circle at 80% 82%, #4a1e39 0%, transparent 41%),
+    var(--bg);
+}
+
+.shell {
+  width: min(1240px, 98vw);
+  background: color-mix(in srgb, var(--panel) 94%, black);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.46);
+}
+
+header h1 { margin: 0; }
+header p { margin-top: 0.35rem; opacity: 0.86; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+  margin: 0.85rem 0;
+}
+
+label,
+button,
+select,
+input {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #11223d;
+  color: var(--text);
+  padding: 0.42rem 0.66rem;
+}
+
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+button { cursor: pointer; }
+button:hover { background: #1d355d; }
+
+#status {
+  margin-left: auto;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0f1a2f;
+  padding: 0.55rem;
+}
+
+.panel h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+}
+
+textarea {
+  width: 100%;
+  min-height: 380px;
+  resize: vertical;
+  border: 1px solid #304971;
+  border-radius: 10px;
+  background: #081426;
+  color: #edf3ff;
+  padding: 0.6rem;
+  font: 13px/1.45 "JetBrains Mono", "Fira Code", monospace;
+}
+
+#gantt {
+  width: 100%;
+  height: auto;
+  border: 1px solid #304971;
+  border-radius: 10px;
+  background: #071121;
+  display: block;
+}
+
+.ticks {
+  margin-top: 0.4rem;
+  font: 12px/1.45 "JetBrains Mono", "Fira Code", monospace;
+  opacity: 0.9;
+}
+
+.metrics {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pill {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #11223d;
+  padding: 0.22rem 0.58rem;
+}
+
+@media (max-width: 940px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  textarea {
+    min-height: 230px;
+  }
+}
